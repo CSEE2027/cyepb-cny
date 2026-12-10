@@ -80,6 +80,28 @@
   footer .logos{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:12px;margin:0 auto 12px;max-width:360px}
   footer .logos img{height:22px;width:auto;max-width:100%}
   footer p{font-size:.68rem;line-height:1.8;letter-spacing:.03em}
+  html{scroll-behavior:smooth}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero img.rabbits{animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .dia i{animation:twinkle 2.4s ease-in-out infinite}
+  .dia i:nth-child(2){animation-delay:.4s}.dia i:nth-child(3){animation-delay:.8s}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+  .links a{transition:transform .15s ease,box-shadow .15s ease}
+  .links a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(169,58,38,.15)}
+  .links a:active{transform:scale(.97)}
+  .day.today .chip{box-shadow:0 0 0 5px rgba(201,115,58,.35);animation:pulse 1.8s ease-in-out infinite}
+  .day.today p::after{content:"今天";display:inline-block;margin-left:8px;font-size:.8rem;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;vertical-align:middle}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(201,115,58,.35)}50%{box-shadow:0 0 0 10px rgba(201,115,58,.1)}}
+  #toTop{position:fixed;right:18px;bottom:24px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;
+    background:var(--rust);color:#fff;font:700 .78rem/1.1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    box-shadow:0 6px 16px rgba(0,0,0,.22);cursor:grab;touch-action:none;user-select:none;z-index:50;
+    opacity:0;pointer-events:none;transform:scale(.6);transition:opacity .25s,transform .25s}
+  #toTop.show{opacity:1;pointer-events:auto;transform:scale(1)}
+  #toTop.drag{cursor:grabbing;transition:none;transform:scale(1.08)}
+  #toTop span{font-size:1.3rem;line-height:1}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -99,7 +121,7 @@
     <span class="sub">新春環保資訊</span>
   </section>
 
-  <section class="card">
+  <section class="card reveal">
     <h2>常用連結</h2>
     <nav class="links">
       <a class="hot" href="#cny"><span class="dot">春</span><span><b>春節垃圾清運時間</b><small>除夕到初五，垃圾車哪天收</small></span><span class="go">›</span></a>
@@ -110,21 +132,21 @@
     </nav>
   </section>
 
-  <section class="card" id="cny">
+  <section class="card reveal" id="cny">
     <h2>春節垃圾清運時間</h2>
     <div class="days">
-      <div class="day"><div class="chip"><b>2.05</b><span>（五）</span></div><p><b>除夕</b>待清潔隊公告</p></div>
-      <div class="day"><div class="chip"><b>2.06</b><span>（六）</span></div><p><b>初一</b>待清潔隊公告</p></div>
-      <div class="day"><div class="chip"><b>2.07</b><span>（日）</span></div><p><b>初二</b>待清潔隊公告</p></div>
-      <div class="day"><div class="chip"><b>2.08</b><span>（一）</span></div><p><b>初三</b>待清潔隊公告</p></div>
-      <div class="day"><div class="chip"><b>2.09</b><span>（二）</span></div><p><b>初四</b>待清潔隊公告</p></div>
-      <div class="day"><div class="chip"><b>2.10</b><span>（三）</span></div><p><b>初五</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-05"><div class="chip"><b>2.05</b><span>（五）</span></div><p><b>除夕</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-06"><div class="chip"><b>2.06</b><span>（六）</span></div><p><b>初一</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-07"><div class="chip"><b>2.07</b><span>（日）</span></div><p><b>初二</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-08"><div class="chip"><b>2.08</b><span>（一）</span></div><p><b>初三</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-09"><div class="chip"><b>2.09</b><span>（二）</span></div><p><b>初四</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-10"><div class="chip"><b>2.10</b><span>（三）</span></div><p><b>初五</b>待清潔隊公告</p></div>
     </div>
     <div class="hr"></div>
     <p class="note">實際清運時間以清潔隊公告為準</p>
   </section>
 
-  <section class="card">
+  <section class="card reveal">
     <h2>回收小撇步</h2>
     <div class="ph">電池分辨圖卡<br>（美編完成後放這裡）</div>
     <h3>電池要分開回收</h3>
@@ -159,5 +181,35 @@
   </div>
   <p>承辦廠商：志欣環保工程有限公司</p>
 </footer>
+
+<button id="toTop" type="button" aria-label="回到最上面"><span>▲</span>頂端</button>
+<script>
+(function(){
+  // 進場動畫
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+  // 標示今天
+  var t=new Date(), key=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  var today=document.querySelector('.day[data-date="'+key+'"]'); if(today) today.classList.add('today');
+  // 回到頂端（可拖曳）
+  var b=document.getElementById('toTop'), sx,sy,ox,oy,moved=false,down=false;
+  try{var pos=JSON.parse(localStorage.getItem('toTopPos')||'null');if(pos){b.style.left=pos.x+'px';b.style.top=pos.y+'px';b.style.right='auto';b.style.bottom='auto';}}catch(e){}
+  function toggle(){b.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true}); toggle();
+  function clamp(v,max){return Math.max(8,Math.min(v,max-8))}
+  b.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;var r=b.getBoundingClientRect();ox=r.left;oy=r.top;b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return; moved=true;b.classList.add('drag');
+    var x=clamp(ox+dx,innerWidth-b.offsetWidth),y=clamp(oy+dy,innerHeight-b.offsetHeight);
+    b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto'});
+  b.addEventListener('pointerup',function(){down=false;b.classList.remove('drag');
+    if(moved){try{var r=b.getBoundingClientRect();localStorage.setItem('toTopPos',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
+    else window.scrollTo({top:0,behavior:'smooth'})});
+  window.addEventListener('resize',function(){var r=b.getBoundingClientRect();if(b.style.left){b.style.left=clamp(r.left,innerWidth-b.offsetWidth)+'px';b.style.top=clamp(r.top,innerHeight-b.offsetHeight)+'px'}});
+})();
+</script>
 </body>
 </html>
