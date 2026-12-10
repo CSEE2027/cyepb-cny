@@ -102,6 +102,18 @@
   #toTop.drag{cursor:grabbing;transition:none;transform:scale(1.08)}
   #toTop span{font-size:1.3rem;line-height:1}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+  .car{position:relative;margin-bottom:6px}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .track img{flex:0 0 100%;width:100%;scroll-snap-align:center;display:block;aspect-ratio:1/1;background:var(--sand)}
+  .bar{height:5px;background:var(--sand);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--orange)}
+  .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .ctl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--sand);background:#fff;color:var(--rust);font-size:1.8rem;line-height:1;cursor:pointer}
+  .dots{display:flex;gap:10px}
+  .dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--sand);padding:0;cursor:pointer}
+  .dots button[aria-current="true"]{background:var(--rust);width:30px;border-radius:7px}
+  .pp{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);font-size:.85rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -148,16 +160,20 @@
 
   <section class="card reveal">
     <h2>回收小撇步</h2>
-    <div class="ph">電池分辨圖卡<br>（美編完成後放這裡）</div>
-    <h3>電池要分開回收</h3>
-    <div class="edu">
-      <ul>
-        <li><b>乾電池</b>：遙控器、時鐘用的 1～4 號電池、9V 電池</li>
-        <li><b>鋰電池</b>：可以充電的電池，像行動電源、手機、平板</li>
-        <li>鋰電池壓到容易起火，<b>不要丟一般垃圾</b></li>
-        <li>交給回收車前，電極兩端<b>貼上膠帶</b></li>
-      </ul>
-      <img src="img/explain.webp" alt="" aria-hidden="true">
+    <div class="car" id="car" aria-roledescription="輪播" aria-label="電池回收圖卡">
+      <div class="track">
+        <img src="img/battery-1.webp" data-sec="5" alt="電池別混為一談！乾電池、鋰電池混裝，小心回收車變火燒車">
+        <img src="img/battery-2.webp" data-sec="10" alt="乾電池、鋰電池看日常物品這樣分：一般乾電池如遙控器、時鐘、1號3號4號電池、鈕扣電池、手電筒；鋰電池如行動電源、手持小風扇、藍牙耳機、智慧型手機、鋰離子電池" loading="lazy">
+        <img src="img/battery-3.webp" data-sec="8" alt="為什麼要分開回收？鋰電池高活性易短路起火，擠壓摩擦恐釀火警；後端處理技術不同，鋅錳鐵與鈷鎳鋰分開提煉" loading="lazy">
+        <img src="img/battery-4.webp" data-sec="9" alt="正確回收：各自裝袋防混裝、正負極貼膠帶絕緣、交給嘉義市資源回收車或超商回收" loading="lazy">
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="ctl">
+        <button type="button" class="prev" aria-label="上一張">‹</button>
+        <div class="dots"></div>
+        <button type="button" class="next" aria-label="下一張">›</button>
+      </div>
+      <button type="button" class="pp" aria-label="暫停播放">❚❚ 暫停</button>
     </div>
     <div class="hr"></div>
     <div class="ph">春節清運懶人包圖<br>（美編完成後放這裡）</div>
@@ -209,6 +225,26 @@
     if(moved){try{var r=b.getBoundingClientRect();localStorage.setItem('toTopPos',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
     else window.scrollTo({top:0,behavior:'smooth'})});
   window.addEventListener('resize',function(){var r=b.getBoundingClientRect();if(b.style.left){b.style.left=clamp(r.left,innerWidth-b.offsetWidth)+'px';b.style.top=clamp(r.top,innerHeight-b.offsetHeight)+'px'}});
+  // 電池圖卡輪播
+  var car=document.getElementById('car');
+  if(car){
+    var tr=car.querySelector('.track'), imgs=[...tr.children], dots=car.querySelector('.dots'), bar=car.querySelector('.bar i'), pp=car.querySelector('.pp');
+    var i=0, paused=false, hold=false, start=0, elapsed=0, raf;
+    imgs.forEach(function(_,k){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','第'+(k+1)+'張');d.onclick=function(){go(k,true)};dots.appendChild(d)});
+    function mark(){[...dots.children].forEach(function(d,k){d.setAttribute('aria-current',k===i)})}
+    function go(k,user){i=(k+imgs.length)%imgs.length;tr.scrollTo({left:tr.clientWidth*i,behavior:'smooth'});elapsed=0;start=performance.now();mark();if(user){hold=true;clearTimeout(go.t);go.t=setTimeout(function(){hold=false;start=performance.now()},6000)}}
+    function tick(now){var dur=(+imgs[i].dataset.sec||6)*1000;
+      if(!paused&&!hold&&car.dataset.vis==='1'){elapsed+=now-start} start=now;
+      bar.style.width=Math.min(100,elapsed/dur*100)+'%';
+      if(elapsed>=dur) go(i+1); raf=requestAnimationFrame(tick)}
+    car.querySelector('.prev').onclick=function(){go(i-1,true)};
+    car.querySelector('.next').onclick=function(){go(i+1,true)};
+    pp.onclick=function(){paused=!paused;pp.textContent=paused?'▶ 繼續播放':'❚❚ 暫停';pp.setAttribute('aria-label',paused?'繼續播放':'暫停播放')};
+    var st;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i){i=k;elapsed=0;mark();hold=true;clearTimeout(go.t);go.t=setTimeout(function(){hold=false},6000)}},120)},{passive:true});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){car.dataset.vis=es[0].isIntersecting?'1':'0'},{threshold:.5}).observe(car)} else car.dataset.vis='1';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pp.textContent='▶ 播放';}
+    mark(); start=performance.now(); raf=requestAnimationFrame(tick);
+  }
 })();
 </script>
 </body>
