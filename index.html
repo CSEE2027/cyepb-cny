@@ -160,7 +160,8 @@
 
   <section class="card reveal">
     <h2>回收小撇步</h2>
-    <div class="car" id="car" aria-roledescription="輪播" aria-label="電池回收圖卡">
+    <h3>電池怎麼丟</h3>
+    <div class="car" aria-roledescription="輪播" aria-label="電池回收圖卡">
       <div class="track">
         <img src="img/battery-1.webp" data-sec="5" alt="電池別混為一談！乾電池、鋰電池混裝，小心回收車變火燒車">
         <img src="img/battery-2.webp" data-sec="10" alt="乾電池、鋰電池看日常物品這樣分：一般乾電池如遙控器、時鐘、1號3號4號電池、鈕扣電池、手電筒；鋰電池如行動電源、手持小風扇、藍牙耳機、智慧型手機、鋰離子電池" loading="lazy">
@@ -178,10 +179,21 @@
     <div class="hr"></div>
     <div class="ph">春節清運懶人包圖<br>（美編完成後放這裡）</div>
     <h3>高壓容器怎麼丟</h3>
-    <div class="edu"><ul>
-      <li>噴霧罐、卡式瓦斯罐<b>用完再交給回收車</b></li>
-      <li>不要丟一般垃圾，也不要刺破或丟進火裡</li>
-    </ul></div>
+    <div class="car" aria-roledescription="輪播" aria-label="高壓容器回收圖卡">
+      <div class="track">
+        <img src="img/gas-1.webp" data-sec="7" alt="一壓就爆！高壓瓶別亂丟。殘留氣體擠壓易起火，卡式瓦斯罐、殺蟲劑噴霧罐丟進垃圾車壓縮易引爆，請交資源回收" loading="lazy">
+        <img src="img/gas-2.webp" data-sec="8" alt="這些高壓容器都要回收，請勿當作一般垃圾丟棄：卡式瓦斯罐、殺蟲劑、定型噴霧、芳香噴霧，交給回收車" loading="lazy">
+        <img src="img/gas-3.webp" data-sec="7" alt="高壓容器回收：完、包。步驟1確認用完才回收；步驟2單獨打包加警語，不混雜" loading="lazy">
+        <img src="img/gas-4.webp" data-sec="7" alt="高壓容器回收：警、收。袋子標示「高壓容器 注意」警語，交給資源回收車" loading="lazy">
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="ctl">
+        <button type="button" class="prev" aria-label="上一張">‹</button>
+        <div class="dots"></div>
+        <button type="button" class="next" aria-label="下一張">›</button>
+      </div>
+      <button type="button" class="pp" aria-label="暫停播放">❚❚ 暫停</button>
+    </div>
   </section>
 </div>
 
@@ -225,26 +237,26 @@
     if(moved){try{var r=b.getBoundingClientRect();localStorage.setItem('toTopPos',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
     else window.scrollTo({top:0,behavior:'smooth'})});
   window.addEventListener('resize',function(){var r=b.getBoundingClientRect();if(b.style.left){b.style.left=clamp(r.left,innerWidth-b.offsetWidth)+'px';b.style.top=clamp(r.top,innerHeight-b.offsetHeight)+'px'}});
-  // 電池圖卡輪播
-  var car=document.getElementById('car');
-  if(car){
-    var tr=car.querySelector('.track'), imgs=[...tr.children], dots=car.querySelector('.dots'), bar=car.querySelector('.bar i'), pp=car.querySelector('.pp');
-    var i=0, paused=false, hold=false, start=0, elapsed=0, raf;
+  // 圖卡輪播（電池、高壓容器各一組）
+  document.querySelectorAll('.car').forEach(function(car){
+    var tr=car.querySelector('.track'), imgs=[].slice.call(tr.children), dots=car.querySelector('.dots'), bar=car.querySelector('.bar i'), pp=car.querySelector('.pp');
+    var i=0, paused=false, hold=false, start=0, elapsed=0, ht;
+    function holdOn(){hold=true;clearTimeout(ht);ht=setTimeout(function(){hold=false;start=performance.now()},6000)}
     imgs.forEach(function(_,k){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','第'+(k+1)+'張');d.onclick=function(){go(k,true)};dots.appendChild(d)});
-    function mark(){[...dots.children].forEach(function(d,k){d.setAttribute('aria-current',k===i)})}
-    function go(k,user){i=(k+imgs.length)%imgs.length;tr.scrollTo({left:tr.clientWidth*i,behavior:'smooth'});elapsed=0;start=performance.now();mark();if(user){hold=true;clearTimeout(go.t);go.t=setTimeout(function(){hold=false;start=performance.now()},6000)}}
+    function mark(){[].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i)})}
+    function go(k,user){i=(k+imgs.length)%imgs.length;tr.scrollTo({left:tr.clientWidth*i,behavior:'smooth'});elapsed=0;start=performance.now();mark();if(user)holdOn()}
     function tick(now){var dur=(+imgs[i].dataset.sec||6)*1000;
       if(!paused&&!hold&&car.dataset.vis==='1'){elapsed+=now-start} start=now;
       bar.style.width=Math.min(100,elapsed/dur*100)+'%';
-      if(elapsed>=dur) go(i+1); raf=requestAnimationFrame(tick)}
+      if(elapsed>=dur) go(i+1); requestAnimationFrame(tick)}
     car.querySelector('.prev').onclick=function(){go(i-1,true)};
     car.querySelector('.next').onclick=function(){go(i+1,true)};
     pp.onclick=function(){paused=!paused;pp.textContent=paused?'▶ 繼續播放':'❚❚ 暫停';pp.setAttribute('aria-label',paused?'繼續播放':'暫停播放')};
-    var st;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i){i=k;elapsed=0;mark();hold=true;clearTimeout(go.t);go.t=setTimeout(function(){hold=false},6000)}},120)},{passive:true});
+    var st;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i){i=k;elapsed=0;mark();holdOn()}},120)},{passive:true});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){car.dataset.vis=es[0].isIntersecting?'1':'0'},{threshold:.5}).observe(car)} else car.dataset.vis='1';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;pp.textContent='▶ 播放';}
-    mark(); start=performance.now(); raf=requestAnimationFrame(tick);
-  }
+    mark(); start=performance.now(); requestAnimationFrame(tick);
+  });
 })();
 </script>
 </body>
