@@ -34,6 +34,19 @@
   h1{font-size:1.6rem;letter-spacing:.12em;color:var(--rust);margin-top:14px;line-height:1.35}
   .sub{display:inline-block;margin-top:8px;font-size:1.05rem;letter-spacing:.3em;color:var(--orange);font-weight:700}
 
+  .org{margin:16px auto 0;max-width:300px}
+  .org img{width:100%;height:auto;display:block}
+  .fu{display:flex;justify-content:center;gap:2px;margin:22px auto 10px;max-width:360px}
+  .fu span{width:52px;height:98px;display:grid;place-items:start center;transform-origin:50% 0;animation:fuIn .7s cubic-bezier(.3,1.4,.5,1) both,sway 3.2s ease-in-out infinite;position:relative}
+  .fu span::before{content:"";position:absolute;top:0;left:50%;width:1.5px;height:var(--str,10px);background:var(--orange);transform:translateX(-50%)}
+  .fu b{margin-top:calc(var(--str,10px) + 9px);width:46px;height:46px;display:grid;place-items:center;color:#F8E3A8;font-size:1.55rem;font-weight:900;position:relative;isolation:isolate;line-height:1}
+  .fu b::before{content:"";position:absolute;inset:0;z-index:-1;transform:rotate(45deg);background:var(--rust);box-shadow:inset 0 0 0 3.5px var(--rust),inset 0 0 0 5.5px #E2B866,0 3px 6px rgba(169,58,38,.25)}
+  .fu span:nth-child(even) b::before{background:var(--orange);box-shadow:inset 0 0 0 3.5px var(--orange),inset 0 0 0 5.5px #F8E3A8,0 3px 6px rgba(169,58,38,.25)}
+  .fu span:nth-child(even){--str:34px}
+  .fu span:nth-child(1){animation-delay:.1s,1s}.fu span:nth-child(2){animation-delay:.25s,1.3s}.fu span:nth-child(3){animation-delay:.4s,1.6s}
+  .fu span:nth-child(4){animation-delay:.55s,1.9s}.fu span:nth-child(5){animation-delay:.7s,2.2s}.fu span:nth-child(6){animation-delay:.85s,2.5s}
+  @keyframes fuIn{0%{opacity:0;transform:translateY(-24px) rotate(-25deg)}100%{opacity:1;transform:none}}
+  @keyframes sway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
   /* ---------- 卡片 ---------- */
   .card{background:var(--paper);border-radius:28px;padding:22px 18px;margin-top:22px;box-shadow:0 2px 0 rgba(169,58,38,.08)}
   .card.plain{background:none;box-shadow:none;padding-left:0;padding-right:0}
@@ -138,8 +151,10 @@
     <div class="dia l"><i></i><i></i><i></i></div>
     <div class="dia r"><i></i><i></i><i></i></div>
     <img class="rabbits" src="img/stack.webp" alt="嘉義市政府環境保護局吉祥物疊羅漢拿春聯拜年">
-    <h1>嘉義市政府<br>環境保護局</h1>
-    <span class="sub">新春環保資訊</span>
+    <h1 class="org"><img src="img/logo-epb-r.webp" alt="嘉義市政府環境保護局"></h1>
+    <div class="fu" aria-label="新春環保資訊">
+      <span><b>新</b></span><span><b>春</b></span><span><b>環</b></span><span><b>保</b></span><span><b>資</b></span><span><b>訊</b></span>
+    </div>
   </section>
 
   <section class="card plain reveal">
