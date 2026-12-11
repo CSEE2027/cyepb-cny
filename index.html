@@ -36,6 +36,7 @@
 
   /* ---------- 卡片 ---------- */
   .card{background:var(--paper);border-radius:28px;padding:22px 18px;margin-top:22px;box-shadow:0 2px 0 rgba(169,58,38,.08)}
+  .card.plain{background:none;box-shadow:none;padding-left:0;padding-right:0}
   .card h2{font-size:1.2rem;color:var(--rust);letter-spacing:.1em;text-align:center;margin-bottom:14px}
   .card h2::before,.card h2::after{content:"◆";font-size:.6rem;color:var(--orange);vertical-align:middle;margin:0 .6em}
 
@@ -139,7 +140,7 @@
     <span class="sub">新春環保資訊</span>
   </section>
 
-  <section class="card reveal">
+  <section class="card plain reveal">
     <h2>常用連結</h2>
     <nav class="links">
       <a class="hot" href="#cny"><span class="dot">春</span><span><b>春節垃圾清運時間</b><small>除夕到初五，垃圾車哪天收</small></span><span class="go">›</span></a>
