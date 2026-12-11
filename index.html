@@ -62,6 +62,12 @@
   .chip span{font-size:.8rem}
   .day p{font-size:1.05rem}
   .day p b{display:block;color:var(--rust)}
+  .day p small{display:block;font-size:.9rem;color:var(--muted)}
+  .tent{text-align:center;font-size:.9rem;color:var(--muted);margin:-6px 0 14px}
+  .tent span{display:inline-block;background:var(--orange);color:#fff;font-weight:700;border-radius:99px;padding:1px 12px;margin-right:8px;letter-spacing:.1em}
+  .bulky{background:var(--sand);border-radius:16px;padding:12px 14px;font-size:1rem;line-height:1.6}
+  .bulky>b:first-child{display:block;color:var(--rust)}
+  .bulky .hl{color:var(--rust)}
   .hr{height:1px;background:var(--sand);margin:16px 0}
   .note{font-size:.85rem;color:var(--muted);text-align:center}
 
@@ -92,7 +98,7 @@
   .links a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(169,58,38,.15)}
   .links a:active{transform:scale(.97)}
   .day.today .chip{box-shadow:0 0 0 5px rgba(201,115,58,.35);animation:pulse 1.8s ease-in-out infinite}
-  .day.today p::after{content:"今天";display:inline-block;margin-left:8px;font-size:.8rem;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;vertical-align:middle}
+  .day.today p b::after{content:"今天";display:inline-block;margin-left:8px;font-size:.8rem;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;vertical-align:middle}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(201,115,58,.35)}50%{box-shadow:0 0 0 10px rgba(201,115,58,.1)}}
   #toTop{position:fixed;right:18px;bottom:24px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;
     background:var(--rust);color:#fff;font:700 .78rem/1.1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -146,16 +152,17 @@
 
   <section class="card reveal" id="cny">
     <h2>春節垃圾清運時間</h2>
+    <p class="tent"><span>暫定</span>實際以清潔隊公告為準</p>
     <div class="days">
-      <div class="day" data-date="2027-02-05"><div class="chip"><b>2.05</b><span>（五）</span></div><p><b>除夕</b>待清潔隊公告</p></div>
-      <div class="day" data-date="2027-02-06"><div class="chip"><b>2.06</b><span>（六）</span></div><p><b>初一</b>待清潔隊公告</p></div>
-      <div class="day" data-date="2027-02-07"><div class="chip"><b>2.07</b><span>（日）</span></div><p><b>初二</b>待清潔隊公告</p></div>
-      <div class="day" data-date="2027-02-08"><div class="chip"><b>2.08</b><span>（一）</span></div><p><b>初三</b>待清潔隊公告</p></div>
-      <div class="day" data-date="2027-02-09"><div class="chip"><b>2.09</b><span>（二）</span></div><p><b>初四</b>待清潔隊公告</p></div>
-      <div class="day" data-date="2027-02-10"><div class="chip"><b>2.10</b><span>（三）</span></div><p><b>初五</b>待清潔隊公告</p></div>
+      <div class="day" data-date="2027-02-03"><div class="chip"><b>2.03</b><span>（三）</span></div><p><b>十二月廿七</b>週三例休，無沿街清運<small>夜間定點照常</small></p></div>
+      <div class="day" data-date="2027-02-04"><div class="chip"><b>2.04</b><span>（四）</span></div><p><b>小年夜</b>正常清運<small>日間沿街＋夜間定點</small></p></div>
+      <div class="day" data-date="2027-02-05"><div class="chip"><b>2.05</b><span>（五）</span></div><p><b>除夕</b>上午、下午各加收 1 趟<small>約 9 時、15 時；夜間定點暫停</small></p></div>
+      <div class="day" data-date="2027-02-06 2027-02-07 2027-02-08 2027-02-09"><div class="chip"><b>2.06</b><span>～2.09</span></div><p><b>初一～初四</b>停收沿街垃圾 4 天<small>改到 7 處定點時定點倒垃圾，如文化公園、興嘉公園</small></p></div>
+      <div class="day" data-date="2027-02-10"><div class="chip"><b>2.10</b><span>（三）</span></div><p><b>初五</b>上午、下午各加班清運 1 趟</p></div>
+      <div class="day" data-date="2027-02-11"><div class="chip"><b>2.11</b><span>（四）</span></div><p><b>初六</b>恢復正常清運<small>含夜間定點</small></p></div>
     </div>
     <div class="hr"></div>
-    <p class="note">實際清運時間以清潔隊公告為準</p>
+    <div class="bulky"><b>巨大垃圾（大型家具）</b>免費清運登記預計 <b class="hl">2/1（一）或 2/2（二）</b>截止，逾期要等 2/11（初六）後才受理</div>
   </section>
 
   <section class="card reveal">
@@ -220,7 +227,7 @@
   } else els.forEach(function(el){el.classList.add('in')});
   // 標示今天
   var t=new Date(), key=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-  var today=document.querySelector('.day[data-date="'+key+'"]'); if(today) today.classList.add('today');
+  var today=document.querySelector('.day[data-date~="'+key+'"]'); if(today) today.classList.add('today');
   // 回到頂端（可拖曳）
   var b=document.getElementById('toTop'), sx,sy,ox,oy,moved=false,down=false;
   try{var pos=JSON.parse(localStorage.getItem('toTopPos')||'null');if(pos){b.style.left=pos.x+'px';b.style.top=pos.y+'px';b.style.right='auto';b.style.bottom='auto';}}catch(e){}
