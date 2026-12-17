@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉義市政府環境保護局｜國清週線上叫號</title>
+<meta name="description" content="國家清潔週資收物兌換活動：目前叫號與今日額滿公告。">
+<style>
+  :root{
+    --bg:#F2ECE1; --paper:#FBF8F2; --rust:#A93A26; --orange:#C9733A; --sand:#E8DCC8;
+    --ink:#3B2A22; --muted:#6E5B4E; --gold:#E2B866; --ok:#3F7A4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{font-size:18px}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    color:var(--ink); line-height:1.65; background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 0 0, transparent 21px, rgba(201,115,58,.13) 22px, transparent 23px),
+      radial-gradient(circle at 24px 24px, transparent 21px, rgba(201,115,58,.13) 22px, transparent 23px);
+    background-size:48px 48px; overflow-x:clip;
+  }
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .wrap{max-width:520px;margin:0 auto;padding:18px 20px 0}
+
+  /* 頁首 */
+  .hero{text-align:center}
+  .org{margin:0 auto;max-width:260px}
+  .org img{width:100%;height:auto;display:block}
+  .fu{display:flex;justify-content:center;gap:2px;margin:14px auto 0;max-width:360px}
+  .fu span{width:52px;height:90px;display:grid;place-items:start center;transform-origin:50% 0;animation:fuIn .7s cubic-bezier(.3,1.4,.5,1) both,sway 3.2s ease-in-out infinite;position:relative}
+  .fu span::before{content:"";position:absolute;top:0;left:50%;width:1.5px;height:var(--str,10px);background:var(--orange);transform:translateX(-50%)}
+  .fu b{margin-top:calc(var(--str,10px) + 9px);width:46px;height:46px;display:grid;place-items:center;color:#F8E3A8;font-size:1.55rem;font-weight:900;position:relative;isolation:isolate;line-height:1}
+  .fu b::before{content:"";position:absolute;inset:0;z-index:-1;transform:rotate(45deg);background:var(--rust);box-shadow:inset 0 0 0 3.5px var(--rust),inset 0 0 0 5.5px var(--gold),0 3px 6px rgba(169,58,38,.25)}
+  .fu span:nth-child(even) b::before{background:var(--orange);box-shadow:inset 0 0 0 3.5px var(--orange),inset 0 0 0 5.5px #F8E3A8,0 3px 6px rgba(169,58,38,.25)}
+  .fu span:nth-child(even){--str:30px}
+  .fu span:nth-child(1){animation-delay:.1s,1s}.fu span:nth-child(2){animation-delay:.25s,1.3s}.fu span:nth-child(3){animation-delay:.4s,1.6s}.fu span:nth-child(4){animation-delay:.55s,1.9s}
+  @keyframes fuIn{0%{opacity:0;transform:translateY(-24px) rotate(-25deg)}100%{opacity:1;transform:none}}
+  @keyframes sway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+
+  /* 叫號大字 */
+  .board{background:var(--paper);border-radius:28px;padding:22px 18px 20px;margin-top:8px;text-align:center;position:relative;box-shadow:0 2px 0 rgba(169,58,38,.08)}
+  .board h2{font-size:1.1rem;color:var(--rust);letter-spacing:.2em}
+  .board h2::before,.board h2::after{content:"◆";font-size:.6rem;color:var(--orange);vertical-align:middle;margin:0 .6em}
+  .ring{width:min(72vw,280px);aspect-ratio:1;border-radius:50%;margin:14px auto 6px;background:var(--rust);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 8px var(--rust),inset 0 0 0 11px var(--gold),0 8px 18px rgba(169,58,38,.25)}
+  .ring b{font-size:clamp(84px,26vw,140px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ring span{font-size:1rem;letter-spacing:.2em;opacity:.9}
+  .ring.pop{animation:pop .45s ease}
+  @keyframes pop{40%{transform:scale(1.06)}}
+  .bar{height:12px;background:var(--sand);border-radius:99px;margin:14px 0 6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .5s}
+  .barnote{font-size:.9rem;color:var(--muted)}
+
+  /* 今日狀態 */
+  .state{display:flex;align-items:center;gap:14px;margin-top:16px;background:#fff;border:2px solid var(--sand);border-radius:999px;padding:10px 18px 10px 10px;text-align:left}
+  .state .chip{flex:0 0 56px;height:56px;border-radius:50%;background:var(--muted);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.25rem}
+  .state p b{display:block;font-size:1.15rem;line-height:1.3}
+  .state p small{display:block;font-size:.88rem;color:var(--muted);line-height:1.45}
+  .state.open .chip{background:var(--ok)}
+  .state.full{background:var(--orange);border-color:var(--orange);color:#fff}
+  .state.full .chip{background:#fff;color:var(--rust)}
+  .state.full small{color:#FFF1E2}
+  .state.stop .chip{background:var(--ink)}
+  .upd{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .upd.warn{color:var(--rust);font-weight:700}
+
+  /* 活動資訊 */
+  .card{background:var(--paper);border-radius:28px;padding:20px 18px;margin-top:20px}
+  .card h2{font-size:1.1rem;color:var(--rust);letter-spacing:.1em;text-align:center;margin-bottom:12px}
+  .card h2::before,.card h2::after{content:"◆";font-size:.6rem;color:var(--orange);vertical-align:middle;margin:0 .6em}
+  .rows{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;gap:14px}
+  .row .chip{flex:0 0 64px;height:64px;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem;text-align:center;line-height:1.2}
+  .row:nth-child(even) .chip{background:var(--orange)}
+  .row p b{display:block;color:var(--rust)}
+  .row p small{display:block;font-size:.88rem;color:var(--muted)}
+
+  /* 工作人員 */
+  #staff{display:none}
+  body.staff #staff{display:block}
+  body.staff .info{display:none}
+  .big{width:100%;min-height:110px;border:0;border-radius:999px;background:var(--rust);color:#fff;font-size:2rem;font-weight:900;letter-spacing:.2em;box-shadow:0 6px 0 #7d2a1b}
+  .big:active{transform:translateY(4px);box-shadow:0 2px 0 #7d2a1b}
+  .line{display:flex;gap:10px;margin-top:12px}
+  .line>*{flex:1 1 0}
+  .ghost{min-height:52px;border-radius:999px;border:2px solid var(--sand);background:#fff;color:var(--rust);font-weight:700}
+  .line input{min-height:52px;border-radius:999px;border:2px solid var(--sand);background:#fff;padding:0 18px;font-size:1rem;color:var(--ink)}
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+  .chips button{min-height:48px;border-radius:999px;border:2px solid var(--sand);background:#fff;color:var(--ink);font-weight:700}
+  .chips button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+  .sh{font-size:1rem;color:var(--rust);margin:18px 0 8px}
+  .msg{min-height:1.5em;font-size:.9rem;color:var(--rust);margin-top:10px}
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;border-radius:99px;padding:1px 12px;font-size:.8rem;letter-spacing:.1em}
+  .danger{color:var(--rust);border-color:#e7c3b9}
+
+  /* 頁尾 */
+  .hill{display:block;width:100%;max-width:420px;margin:30px auto 0}
+  footer{background:var(--rust);color:#F6E6D6;padding:16px 20px 24px;text-align:center}
+  footer .logos{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px auto 14px;max-width:360px}
+  footer .logos img{height:22px;width:auto;max-width:100%}
+  footer p{font-size:.68rem;line-height:1.8;letter-spacing:.03em}
+  footer a{color:#F6E6D6;opacity:.7;font-size:.68rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <h1 class="org"><img src="../img/logo-epb-r.webp" alt="嘉義市政府環境保護局"></h1>
+    <div class="fu" aria-label="線上叫號">
+      <span><b>線</b></span><span><b>上</b></span><span><b>叫</b></span><span><b>號</b></span>
+    </div>
+  </section>
+
+  <section class="board" aria-live="polite">
+    <h2 id="lab">目前叫號</h2>
+    <div class="ring" id="ring"><b id="num">—</b><span>號</span></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <div class="barnote" id="barnote">今日名額 250 位</div>
+    <div class="state" id="state"><div class="chip" id="dot">…</div><p><b id="st">讀取中</b><small id="sub">請稍候</small></p></div>
+    <p class="upd" id="upd"></p>
+  </section>
+
+  <section class="card info">
+    <h2>兌換須知</h2>
+    <div class="rows">
+      <div class="row"><div class="chip">11:00</div><p><b>號碼牌一次發完</b><small>每天 250 張，發完就額滿</small></p></div>
+      <div class="row"><div class="chip">18:30</div><p><b>換完為止</b><small>11:00 起兌換，最晚到 18:30</small></p></div>
+      <div class="row"><div class="chip">1 張</div><p><b>每人每天限換 1 張</b><small>限帶 1 項指定資收物</small></p></div>
+      <div class="row"><div class="chip">地點</div><p><b>文化公園年貨大街</b><small>入口處攤位</small></p></div>
+    </div>
+  </section>
+
+  <section class="card" id="staff" aria-label="工作人員操作">
+    <h2>工作人員</h2>
+    <div id="pinBox">
+      <p class="sh">輸入工作人員密碼（存在這支手機，不用每次輸入）</p>
+      <div class="line"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="工作人員密碼"><button class="ghost" id="savePin">確定</button></div>
+    </div>
+    <div id="ctl">
+      <button class="big" id="next">下一號</button>
+      <div class="line"><button class="ghost" id="prev">上一號</button></div>
+      <div class="line"><input id="jumpTo" type="number" inputmode="numeric" min="0" max="999" placeholder="跳到第幾號" aria-label="跳到第幾號"><button class="ghost" id="go">跳號</button></div>
+      <p class="sh">今日狀態</p>
+      <div class="chips" id="chips"></div>
+      <p class="sh">每日名額</p>
+      <div class="line"><input id="quota" type="number" inputmode="numeric" min="1" max="999" aria-label="每日名額"><button class="ghost" id="setq">更新</button></div>
+      <div class="line"><button class="ghost danger" id="reset">新的一天：歸零</button></div>
+      <div class="line"><button class="ghost" id="clearPin">登出這支手機</button></div>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+</div>
+
+<svg class="hill" viewBox="0 0 420 70" aria-hidden="true">
+  <defs><pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="2.5" height="6" fill="#C9733A"/></pattern></defs>
+  <path d="M40,70 C90,40 120,48 150,40 C185,30 205,10 250,14 C300,18 320,46 380,70Z" fill="url(#st)"/>
+  <path d="M0,70 C60,58 100,36 150,40 C200,44 210,26 250,28 C300,30 340,58 420,70Z" fill="#A93A26"/>
+</svg>
+<footer>
+  <div class="logos">
+    <img src="../img/logo-moenv-w.webp" alt="環境部資源循環署">
+    <img src="../img/logo-epb-w.webp" alt="嘉義市政府環境保護局">
+  </div>
+  <p>承辦廠商：志欣環保工程有限公司</p>
+  <a id="swap" href="#staff">工作人員</a>
+</footer>
+
+<script>
+(function(){
+  // ▼ 部署 Apps Script 後，把網頁應用程式網址貼在這裡；空白時是「示範模式」，只存在這台裝置
+  var API = '';
+  var POLL = 15000; // 民眾畫面每 15 秒更新一次
+
+  var STATES = [
+    {k:'prep', name:'準備中',        sub:'11:00 開始發號碼牌，每天 250 張', dot:'備'},
+    {k:'open', name:'號碼牌發放中',  sub:'請到攤位領號碼牌',                 dot:'發'},
+    {k:'full', name:'今日號碼牌已發完', sub:'今天名額已滿，不用再排隊囉，歡迎明天再來', dot:'滿'},
+    {k:'done', name:'今日兌換已結束', sub:'謝謝參加，明天 11:00 見',          dot:'完'},
+    {k:'stop', name:'今日停辦',      sub:'因天候停辦，名額順延，請留意環保局公告', dot:'停'}
+  ];
+  var $ = function(i){return document.getElementById(i)};
+  var state = {calling:0, status:'prep', quota:250, at:0};
+  var lastOk = 0, shown = -1, busy = false;
+  var demo = !API;
+
+  function getPin(){ try{return localStorage.getItem('qcw-pin')||''}catch(e){return ''} }
+  function setPin(v){ try{ v?localStorage.setItem('qcw-pin',v):localStorage.removeItem('qcw-pin') }catch(e){} }
+
+  function view(){
+    var staff = location.hash === '#staff';
+    document.body.classList.toggle('staff', staff);
+    $('swap').textContent = staff ? '民眾畫面' : '工作人員';
+    $('swap').href = staff ? '#' : '#staff';
+    var hasPin = demo || !!getPin();
+    $('pinBox').hidden = hasPin; $('ctl').hidden = !hasPin;
+  }
+  addEventListener('hashchange', view);
+
+  function render(){
+    var s = STATES.filter(function(x){return x.k===state.status})[0] || STATES[0];
+    var q = Math.max(1, state.quota|0);
+    var showNum = state.status!=='prep' && state.status!=='stop' && state.calling>0;
+    $('num').textContent = showNum ? String(state.calling) : '—';
+    if (showNum && state.calling !== shown && shown !== -1){ var r=$('ring'); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
+    shown = state.calling;
+    $('lab').textContent = state.status==='done' ? '今日最後叫到' : '目前叫號';
+    $('fill').style.width = (showNum ? Math.min(100, state.calling/q*100) : 0) + '%';
+    $('barnote').textContent = showNum ? '已叫到第 '+state.calling+' 號，今日名額 '+q+' 位' : '今日名額 '+q+' 位';
+    $('state').className = 'state ' + s.k;
+    $('dot').textContent = s.dot; $('st').textContent = s.name; $('sub').textContent = s.sub.replace('250', q);
+    var stale = !demo && lastOk && Date.now()-lastOk > 60000;
+    $('upd').className = 'upd' + (stale ? ' warn' : '');
+    $('upd').textContent = demo ? '示範模式：資料只存在這台裝置'
+      : stale ? '連線不穩，畫面可能不是最新，請以現場看板為準'
+      : state.at ? '最後更新 ' + new Date(state.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}) : '';
+    $('chips').innerHTML = STATES.map(function(x){return '<button data-k="'+x.k+'" aria-pressed="'+(x.k===state.status)+'">'+x.name+'</button>'}).join('');
+    if (document.activeElement !== $('quota')) $('quota').value = q;
+    document.title = (showNum ? state.calling+' 號｜' : '') + '國清週線上叫號';
+  }
+
+  function accept(s){
+    if (!s || typeof s !== 'object' || s.error) return false;
+    state = {calling: Math.max(0, s.calling|0), status: String(s.status||'prep'), quota: Math.max(1, s.quota|0)||250, at: +s.at||0};
+    lastOk = Date.now(); render(); return true;
+  }
+
+  // ---- 讀取 ----
+  function load(){
+    if (demo){
+      try{ var s = JSON.parse(localStorage.getItem('qcw-demo')||'null'); if(s) accept(s); else render(); }catch(e){ render(); }
+      return;
+    }
+    fetch(API + '?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){return r.json()}).then(accept)
+      .catch(function(){ render(); });
+  }
+
+  // ---- 寫入 ----
+  function send(body){
+    if (busy) return; busy = true; $('msg').textContent = '';
+    if (demo){
+      var s = Object.assign({}, state);
+      if (body.action==='next'){ s.calling = Math.min(s.quota, s.calling+1); if (s.status==='prep') s.status='open'; }
+      if (body.action==='prev') s.calling = Math.max(0, s.calling-1);
+      if (body.action==='reset'){ s.calling = 0; s.status = 'prep'; }
+      if (body.action==='set'){ if (body.calling!=null) s.calling=body.calling; if (body.status) s.status=body.status; if (body.quota!=null) s.quota=body.quota; }
+      s.at = Date.now();
+      try{ localStorage.setItem('qcw-demo', JSON.stringify(s)); }catch(e){}
+      try{ bc && bc.postMessage(s); }catch(e){}
+      accept(s); busy = false; return;
+    }
+    body.pin = getPin();
+    fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)})
+      .then(function(r){return r.json()})
+      .then(function(s){
+        if (s && s.error==='pin'){ setPin(''); view(); $('msg').textContent='密碼不對，請重新輸入。'; return; }
+        if (!accept(s)) $('msg').textContent='沒有存成功，請再按一次。';
+      })
+      .catch(function(){ $('msg').textContent='沒有存成功，請檢查網路後再按一次。'; })
+      .then(function(){ busy = false; });
+  }
+
+  $('next').onclick = function(){ send({action:'next'}) };
+  $('prev').onclick = function(){ send({action:'prev'}) };
+  $('go').onclick = function(){
+    var n = parseInt($('jumpTo').value, 10);
+    if (!(n>=0 && n<=999)){ $('msg').textContent='請輸入 0 到 999 的號碼。'; return; }
+    send({action:'set', calling:n}); $('jumpTo').value='';
+  };
+  $('setq').onclick = function(){
+    var n = parseInt($('quota').value, 10);
+    if (!(n>=1 && n<=999)){ $('msg').textContent='名額請輸入 1 到 999。'; return; }
+    send({action:'set', quota:n});
+  };
+  $('chips').onclick = function(e){ var b = e.target.closest('button'); if (b) send({action:'set', status:b.dataset.k}); };
+  var armed = false;
+  $('reset').onclick = function(){
+    if (!armed){ armed = true; $('reset').textContent = '再按一次確認歸零'; setTimeout(function(){ armed=false; $('reset').textContent='新的一天：歸零'; }, 4000); return; }
+    armed = false; $('reset').textContent = '新的一天：歸零'; send({action:'reset'});
+  };
+  $('savePin').onclick = function(){
+    var v = $('pin').value.trim(); if (!v) return;
+    setPin(v); $('pin').value = ''; view(); send({action:'check'});
+  };
+  $('clearPin').onclick = function(){ setPin(''); view(); };
+
+  var bc = null;
+  if (demo){ try{ bc = new BroadcastChannel('qcw-demo'); bc.onmessage = function(m){ accept(m.data) }; }catch(e){} }
+
+  view(); render(); load();
+  if (!demo){
+    setInterval(function(){ if (!document.hidden) load(); }, POLL);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+  }
+})();
+</script>
+</body>
+</html>
